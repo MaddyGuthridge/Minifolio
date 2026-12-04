@@ -18,7 +18,7 @@
   },
   "type": "module",
   "dependencies": {
-    "@atlaskit/pragmatic-drag-and-drop": "^1.8.1",
+    "@atlaskit/pragmatic-drag-and-drop": "^4.0.0",
     "@maddyguthridge/marked-mermaid": "^0.2.1",
     "cheerio": "^1.2.0",
     "colord": "^2.9.4",

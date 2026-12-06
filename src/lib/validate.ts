@@ -57,7 +57,8 @@ export const name = z.string()
   .refine(s => s.trim().length === s.length, { error: 'Has leading or trailing whitespace' })
   .refine(
     s => ['\t', '\n', '\f', '\r'].reduce((c, badC) => c.replace(badC, ''), s).length === s.length,
-    { error: 'Contains illegal whitespace characters' });
+    { error: 'Contains illegal whitespace characters' },
+  );
 
 /** Zod validator for hex color */
 export const color = z.string()

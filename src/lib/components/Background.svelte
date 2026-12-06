@@ -16,7 +16,18 @@
   // Possible positions for the background splotches, in % units.
   // x positions should stay off the page
   const possiblePositionsX = [
-    -15, -10, -5, 0, 5, 10, 90, 95, 100, 105, 110, 115,
+    -15,
+    -10,
+    -5,
+    0,
+    5,
+    10,
+    90,
+    95,
+    100,
+    105,
+    110,
+    115,
   ];
   // y positions can be anywhere, since x is generally off the page
   // Values from -25% to 175%

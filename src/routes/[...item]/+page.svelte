@@ -29,8 +29,7 @@
 
   const displayedItems = $derived.by(() => {
     const items = thisItem.info.children.map(id =>
-      itemId.child(data.itemId, id),
-    );
+      itemId.child(data.itemId, id));
     return applyFiltersToItemChildren(data.portfolio, items, filterItems);
   });
 

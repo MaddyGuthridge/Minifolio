@@ -22,7 +22,8 @@
       .filter(childId =>
         getDescendant(portfolio, childId).info.sections.find(
           sect => sect.type === 'links' && sect.items.includes(item),
-        ) !== undefined));
+        ) !== undefined),
+  );
 </script>
 
 {#if section.style === 'chip'}

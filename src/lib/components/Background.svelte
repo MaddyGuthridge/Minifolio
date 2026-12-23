@@ -8,10 +8,11 @@
     color: string,
     position?: string,
     posUnits?: string,
+    spreadUnits?: string,
     spreadScale?: number,
   };
 
-  const { color, position = 'absolute', posUnits = '%', spreadScale = 100 }: Props = $props();
+  const { color, position = 'absolute', posUnits = '%', spreadUnits = 'vw', spreadScale = 7 }: Props = $props();
 
   // Possible positions for the background splotches, in % units.
   // x positions should stay off the page
@@ -59,7 +60,7 @@
         color: newColor,
         x: `${x}${posUnits}`,
         y: `${y}${posUnits}`,
-        spread: `${spread * spreadScale}px`,
+        spread: `${spread * spreadScale}${spreadUnits}`,
         position,
       };
     }),

@@ -71,7 +71,7 @@
   }}
 >
   <!-- Need to use this yucky key or the animation breaks -->
-  {#each thisItem.info.sections as _section, i (JSON.stringify(_section))}
+  {#each thisItem.info.sections as _section, i (_section)}
     <div
       class="section-outer"
       animate:flip={{ duration: 300 }}

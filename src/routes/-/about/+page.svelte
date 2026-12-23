@@ -68,7 +68,7 @@ Here's how you can get involved:
 <main>
   <h1>Minifolio</h1>
   <div class="bg-container">
-    <Background color={data.portfolio.info.color} position="relative" posUnits="%" spreadScale={40} />
+    <Background color={data.portfolio.info.color} position="relative" posUnits="%" spreadScale={2} />
   </div>
   {#if dev}
     <p>{`v${version}-dev`}</p>
@@ -82,7 +82,7 @@ Here's how you can get involved:
 
 <style>
   h1 {
-    font-size: 8rem;
+    font-size: min(15vw, 8rem);
     margin: 15px;
   }
   main {
@@ -92,11 +92,11 @@ Here's how you can get involved:
     width: 100%;
   }
   .bg-container {
-    width: 400px;
+    width: 100px;
     height: 100px;
     overflow: visible;
     position: relative;
-    bottom: 15rem;
+    bottom: 5rem;
   }
   .md-container {
     max-width: 800px;

@@ -35,6 +35,8 @@
   {/if}
   <Markdown
     source={contents}
+    relativeUrlPrefix={`/-/data${item}/`}
+    absoluteUrlPrefix="/-/data"
     {article}
   />
 </div>

@@ -114,3 +114,15 @@ export function randomChoice<T>(arr: T[]): T {
 export function unreachable(value: never): never {
   throw new Error(`Unreachable! value === ${value}`);
 }
+
+const HTML_ESCAPES: Record<string, string> = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;',
+};
+
+export function htmlEscapeAttr(str: string) {
+  return String(str).replace(/[&<>"']/g, ch => HTML_ESCAPES[ch]);
+}

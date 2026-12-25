@@ -6,7 +6,7 @@ import { error } from '@sveltejs/kit';
 import sanitize from 'sanitize-filename';
 import { getDataDir } from './data/dataDir';
 import path from 'node:path';
-import { contentType } from 'mime-types';
+import * as mime from 'mrmime';
 import type { ItemId } from '#lib/validate.ts';
 
 /** Validate that the given file exists, and is readable */
@@ -23,7 +23,7 @@ export async function validateFile(itemId: ItemId, filename: string): Promise<st
 /** Validate that an image path is valid */
 export async function validateImage(itemId: ItemId, filename: string): Promise<string> {
   const file = await validateFile(itemId, filename);
-  const mimeType = contentType(file);
+  const mimeType = mime.lookup(file);
   if (mimeType && !mimeType.startsWith('image/')) {
     error(400, 'Image path must have a mimetype beginning with "image/"');
   }

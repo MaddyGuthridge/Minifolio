@@ -7,6 +7,8 @@
   type Props = {
     source: string,
     article: boolean,
+    relativeUrlPrefix: string,
+    absoluteUrlPrefix: string,
     onsubmit: () => void,
     onchange: (text: string) => Promise<void>,
   };
@@ -14,6 +16,8 @@
   let {
     source = $bindable(),
     article,
+    relativeUrlPrefix,
+    absoluteUrlPrefix,
     onsubmit,
     onchange,
   }: Props = $props();
@@ -42,7 +46,7 @@
       ></TextArea>
     </div>
     <div class="md-preview">
-      <Markdown {source} {article} />
+      <Markdown {source} {article} {relativeUrlPrefix} {absoluteUrlPrefix} />
     </div>
   </div>
 </div>

@@ -55,6 +55,8 @@
     source={contents}
     {article}
     onchange={commitChanges}
+    relativeUrlPrefix={`/-/data${item}/`}
+    absoluteUrlPrefix="/-/data"
     {onsubmit}
   />
 </div>

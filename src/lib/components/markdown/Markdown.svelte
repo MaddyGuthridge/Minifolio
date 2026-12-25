@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { MediaQuery } from 'svelte/reactivity';
   import { Marked, Renderer, type Tokens } from 'marked';
   import hljs from 'highlight.js';
   import './code-theme.css';
@@ -11,18 +10,26 @@
   import markedKatex from 'marked-katex-extension';
   // Smartypants quotation marks and the like
   import { markedSmartypants } from 'marked-smartypants';
-  import markedMermaid from '@maddyguthridge/marked-mermaid';
+  import markedPele from 'marked-pele';
   import markedAbc from 'marked-abc';
+  import markedFootnote from 'marked-footnote';
   import supertext from './supertext';
-  import mermaid from 'mermaid';
   import { onMount } from 'svelte';
+  import wikiEmbed from './wikiEmbed';
 
   type Props = {
     source: string,
     article?: boolean,
+    relativeUrlPrefix?: string,
+    absoluteUrlPrefix?: string,
   };
 
-  const { source, article = false }: Props = $props();
+  const {
+    source,
+    article = false,
+    relativeUrlPrefix = undefined,
+    absoluteUrlPrefix = undefined,
+  }: Props = $props();
 
   // https://github.com/markedjs/marked/discussions/2982#discussioncomment-6979586
   const renderer = {
@@ -49,24 +56,24 @@
   });
 
   // Specifically instantiate a new `Marked` instance to avoid exceeding the call stack
-  const marked = new Marked(
-    gfmHeadingId(),
-    customHeadingId(),
-    markedSmartypants(),
-    markedMermaid(),
-    markedKatex(katexOptions),
-    abc.extension,
-    supertext(),
-    { renderer },
-  );
+  function marked() {
+    return new Marked(
+      gfmHeadingId(),
+      customHeadingId(),
+      markedSmartypants(),
+      markedPele({ lang: ['pele', 'mermaid'] }),
+      markedKatex(katexOptions),
+      abc.extension,
+      markedFootnote(),
+      wikiEmbed({ relativeUrlPrefix, absoluteUrlPrefix }),
+      supertext(),
+      { renderer },
+    );
+  }
 
   let markdownRender: HTMLDivElement | undefined = $state();
 
-  const rendered = $derived(marked.parse(source));
-
-  const mermaidTheme = $derived(new MediaQuery('prefers-color-scheme: dark').current
-    ? 'dark'
-    : 'default');
+  const rendered = $derived(marked().parse(source));
 
   /**
    * Add effects to rendered Markdown. This is run on mount, and when markdown content changes. It
@@ -88,18 +95,10 @@
         hljs.highlightElement(el as HTMLElement);
       });
       abc.forceRenderAll();
-      void mermaid.run()
-        .then(() => {
-          errorText = null;
-        })
-        .catch((e) => { errorText = e.str });
     });
   }
 
   onMount(() => {
-    // FIXME: Mermaid theme is not reactive. The workaround is a freaking nightmare
-    // https://github.com/mermaid-js/mermaid/issues/1945#issuecomment-1661264708
-    mermaid.initialize({ theme: mermaidTheme });
     addMarkdownEffects();
   });
 
@@ -108,8 +107,6 @@
       addMarkdownEffects();
     }
   });
-
-  let errorText: string | null = $state(null);
 </script>
 
 <div
@@ -130,11 +127,6 @@
   -->
   <!-- eslint-disable-next-line svelte/no-at-html-tags -->
   {@html rendered}
-  {#if errorText !== null}
-    <pre>
-      {errorText}
-    </pre>
-  {/if}
 </div>
 
 <style>
@@ -183,8 +175,7 @@
   .markdown-render :global(p code),
   .markdown-render :global(ol code),
   .markdown-render :global(ul code),
-  /* Specifically exclude mermaid */
-  .markdown-render :global(pre:not(.mermaid)) {
+  .markdown-render :global(pre) {
     background-color: #F6F6F6;
     border-color: #D6D6D6;
     border-style: solid;
@@ -193,7 +184,7 @@
     font-weight: 600;
   }
   /* Code blocks */
-  .markdown-render :global(pre:not(.mermaid)) {
+  .markdown-render :global(pre) {
     padding: 1em;
     border-radius: 5px;
     line-height: 1.2;
@@ -274,14 +265,31 @@
     .markdown-render {
       color: white;
     }
+    /* Code blocks */
     .markdown-render :global(p code),
     .markdown-render :global(ol code),
     .markdown-render :global(ul code),
-    /* Specifically exclude mermaid */
-    .markdown-render :global(pre:not(.mermaid)) {
+    .markdown-render :global(pre) {
       background-color: #1C1B1B;
       border-color: #3C3B3B;
     }
+
+    /*
+      Pele (mermaid) diagrams
+      https://pele.run/theming#setting-variables
+    */
+    .markdown-render :global(.pele) {
+      --pele-bg: #100f0f;
+      --pele-fg: #cecdc3;
+      --pele-muted: #878580;
+      --pele-line: #cecdc3;
+      --pele-surface: #1c1b1a;
+      --pele-surface-alt: #282726;
+      --pele-border: #403e3c;
+      --pele-accent: #4385be;
+      --pele-critical: #d14d41;
+    }
+
     .markdown-render :global(blockquote) {
       background: #1C1B1BC2;
       border-left-color: #5C5B5BC2;

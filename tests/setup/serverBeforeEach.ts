@@ -1,6 +1,6 @@
 import api from '#lib/endpoints/index.ts';
-import chalk from 'chalk';
 import path from 'node:path';
+import { styleText } from 'node:util';
 import { beforeEach, expect } from 'vitest';
 
 // Before each test, clear the server data, then echo the test name
@@ -11,7 +11,7 @@ beforeEach(async () => {
   // Relative to tests directory
   const testFile = path.relative(path.join(process.cwd(), 'tests'), testPath);
   await api().debug.echo(
-    `${chalk.yellow('[Test case]')} ${chalk.grey(testFile)} ${chalk.cyan(testName)}`,
+    `${styleText('yellow', '[Test case]')} ${styleText('grey', testFile)} ${styleText('cyan', testName)}`,
   );
   await api().debug.clear();
 });

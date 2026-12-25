@@ -3,7 +3,7 @@
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { contentType } from 'mime-types';
+import * as mime from 'mrmime';
 
 /**
  * Create a `File` object from a file on the file system.
@@ -20,7 +20,7 @@ import { contentType } from 'mime-types';
 export default async function fromFileSystem(file: string): Promise<File> {
   const buffer = await fs.readFile(file);
   const arrayBuffer = [buffer.subarray(buffer.byteOffset, buffer.byteOffset + buffer.byteLength)];
-  const mimetype = contentType(file) || undefined;
+  const mimetype = mime.lookup(file);
   return new File(
     arrayBuffer,
     path.basename(file),

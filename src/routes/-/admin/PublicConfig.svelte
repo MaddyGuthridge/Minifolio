@@ -1,6 +1,6 @@
 <script lang="ts">
   import { TextArea, TextInput } from '#lib/components/base/index.ts';
-  import { CodeBlock } from '#lib/components/markdown/index.ts';
+  import CodeBlock from '#lib/components/markdown/CodeBlock.svelte';
   import { FilePicker } from '#lib/components/pickers/index.ts';
   import api from '#lib/endpoints/index.ts';
   import consts from '#lib/consts.ts';

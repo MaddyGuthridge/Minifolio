@@ -1,19 +1,21 @@
 import type { Handle } from '@sveltejs/kit/hooks';
 import { dev } from '$app/env';
-import chalk, { type ChalkInstance } from 'chalk';
 import Spinnies from 'spinnies';
+import { styleText } from 'node:util';
 
 let spinners: Spinnies | undefined;
 
 let requestCount = 0;
 
+type TextStyler = (text: string) => string;
+
 /** Colorize request method for pretty-printing */
 function colorRequestMethod(method: string): string {
-  const mapping: Record<string, ChalkInstance> = {
-    get: chalk.blue,
-    post: chalk.green,
-    put: chalk.yellow,
-    delete: chalk.red,
+  const mapping: Record<string, TextStyler> = {
+    get: text => styleText('blue', text),
+    post: text => styleText('green', text),
+    put: text => styleText('yellow', text),
+    delete: text => styleText('red', text),
   };
 
   return mapping[method.toLowerCase()](method) ?? method;
@@ -22,19 +24,19 @@ function colorRequestMethod(method: string): string {
 /** Format time to handle request, given a start time */
 function formatDuration(start: number, end: number) {
   const duration = end - start;
-  let color: ChalkInstance;
+  let color: TextStyler;
   if (duration < 10) {
-    color = chalk.gray;
+    color = text => styleText('gray', text);
   } else if (duration < 50) {
-    color = chalk.white;
+    color = text => styleText('white', text);
   } else if (duration < 100) {
-    color = chalk.green;
+    color = text => styleText('green', text);
   } else if (duration < 500) {
-    color = chalk.blue;
+    color = text => styleText('blue', text);
   } else if (duration < 1000) {
-    color = chalk.yellow;
+    color = text => styleText('yellow', text);
   } else {
-    color = chalk.red;
+    color = text => styleText('red', text);
   }
 
   return color(`(${duration}ms)`);
@@ -43,29 +45,29 @@ function formatDuration(start: number, end: number) {
 /** Colorize status code */
 function colorStatus(code: number): string {
   if (code < 300) {
-    return chalk.green(code);
+    return styleText('green', `${code}`);
   } else if (code < 400) {
-    return chalk.blue(code);
+    return styleText('blue', `${code}`);
   } else if (code < 500) {
-    return chalk.yellow(code);
+    return styleText('yellow', `${code}`);
   } else {
-    return chalk.red(code);
+    return styleText('red', `${code}`);
   }
 }
 
 function formatPartialRequest(startTime: number, method: string, path: string): string {
   return [
-    chalk.gray(new Date(startTime).toISOString()),
+    styleText('gray', `${new Date(startTime).toISOString()}`),
     colorRequestMethod(method),
-    chalk.magenta(path),
+    styleText('magenta', path),
   ].join(' ');
 }
 
 function formatCompletedRequest(startTime: number, method: string, path: string, status: number): string {
   return [
-    chalk.gray(new Date(startTime).toISOString()),
+    styleText('gray', `${new Date(startTime).toISOString()}`),
     colorRequestMethod(method),
-    chalk.magenta(path),
+    styleText('magenta', path),
     formatDuration(startTime, Date.now()),
     colorStatus(status),
   ].join(' ');

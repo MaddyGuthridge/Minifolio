@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { MediaQuery } from 'svelte/reactivity';
   import { Marked, Renderer, type Tokens } from 'marked';
   import hljs from 'highlight.js';
   import './code-theme.css';

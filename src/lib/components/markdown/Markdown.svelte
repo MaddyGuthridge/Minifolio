@@ -13,6 +13,7 @@
   import { markedSmartypants } from 'marked-smartypants';
   import markedMermaid from '@maddyguthridge/marked-mermaid';
   import markedAbc from 'marked-abc';
+  import markedFootnote from 'marked-footnote';
   import supertext from './supertext';
   import mermaid from 'mermaid';
   import { onMount } from 'svelte';
@@ -57,6 +58,7 @@
     markedKatex(katexOptions),
     abc.extension,
     supertext(),
+    markedFootnote(),
     { renderer },
   );
 

@@ -8,6 +8,7 @@
 
 import * as mime from 'mrmime';
 import type { MarkedExtension } from 'marked';
+import { htmlEscapeAttr as escape } from '#lib/util.ts';
 
 export const fullRegex = /^!\[\[([^|\]]+)(?:\|([^\]]+))?\]\]/;
 
@@ -39,7 +40,9 @@ function buildRenderers(options: WikiEmbedOptions): {
     image(path, alt) {
       // If path is absolute, don't prefix it
       const fullPath = path.startsWith('/') ? path : `${options.relativeUrlPrefix}${path}`;
-      return alt ? `<img src="${fullPath}" alt="${alt}"></img>` : `<img src="${fullPath}"></img>`;
+      return alt
+        ? `<img src="${escape(fullPath)}" alt="${escape(alt)}"></img>`
+        : `<img src="${escape(fullPath)}"></img>`;
     },
   };
 

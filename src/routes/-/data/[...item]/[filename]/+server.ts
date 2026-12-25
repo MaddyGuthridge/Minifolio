@@ -4,7 +4,7 @@
 import fs from 'node:fs/promises';
 import { error, json } from '@sveltejs/kit';
 import sanitize from 'sanitize-filename';
-import mime from 'mime-types';
+import * as mime from 'mrmime';
 import itemId, { type ItemId } from '#lib/itemId.ts';
 import { fileExists } from '#lib/server/util.ts';
 import { validateTokenFromRequest } from '#lib/server/auth/tokens.ts';
@@ -40,10 +40,7 @@ export async function GET(req: Request) {
 
   // Read the contents of the file
   const content = await fs.readFile(filePath);
-  let mimeType = mime.contentType(filename);
-  if (!mimeType) {
-    mimeType = 'text/plain';
-  }
+  const mimeType = mime.lookup(filename) ?? 'text/plain';
 
   req.setHeaders({
     'Content-Type': mimeType,

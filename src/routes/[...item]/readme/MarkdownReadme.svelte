@@ -35,7 +35,8 @@
   {/if}
   <Markdown
     source={contents}
-    embedBaseUrl={`/-/data${item}/`}
+    relativeUrlPrefix={`/-/data${item}/`}
+    absoluteUrlPrefix="/-/data"
     {article}
   />
 </div>

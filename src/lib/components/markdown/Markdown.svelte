@@ -22,10 +22,16 @@
   type Props = {
     source: string,
     article?: boolean,
-    embedBaseUrl?: string,
+    relativeUrlPrefix?: string,
+    absoluteUrlPrefix?: string,
   };
 
-  const { source, article = false, embedBaseUrl = '/' }: Props = $props();
+  const {
+    source,
+    article = false,
+    relativeUrlPrefix = undefined,
+    absoluteUrlPrefix = undefined,
+  }: Props = $props();
 
   // https://github.com/markedjs/marked/discussions/2982#discussioncomment-6979586
   const renderer = {
@@ -61,7 +67,7 @@
       markedKatex(katexOptions),
       abc.extension,
       markedFootnote(),
-      wikiEmbed({ baseUrl: embedBaseUrl }),
+      wikiEmbed({ relativeUrlPrefix, absoluteUrlPrefix }),
       supertext(),
       { renderer },
     );

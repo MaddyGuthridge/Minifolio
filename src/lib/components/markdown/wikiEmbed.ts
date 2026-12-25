@@ -5,11 +5,13 @@ import type { MarkedExtension } from 'marked';
 export const fullRegex = /^!\[\[([^|\]]+)(?:\|([^\]]+))?\]\]/;
 
 export type WikiEmbedOptions = {
-  baseUrl: string,
+  relativeUrlPrefix: string,
+  absoluteUrlPrefix: string,
 };
 
 const defaultOptions: WikiEmbedOptions = {
-  baseUrl: '/',
+  relativeUrlPrefix: '/',
+  absoluteUrlPrefix: '',
 };
 
 type WikiEmbedToken = {
@@ -28,7 +30,8 @@ function buildRenderers(options: WikiEmbedOptions): {
 } {
   const renderers: Record<Renderer, RenderFunction> = {
     image(path, alt) {
-      const fullPath = `${options.baseUrl}${path}`;
+      // If path is absolute, don't prefix it
+      const fullPath = path.startsWith('/') ? path : `${options.relativeUrlPrefix}${path}`;
       return alt ? `<img src="${fullPath}" alt="${alt}"></img>` : `<img src="${fullPath}"></img>`;
     },
   };

@@ -17,13 +17,15 @@
   import supertext from './supertext';
   import mermaid from 'mermaid';
   import { onMount } from 'svelte';
+  import wikiEmbed from './wikiEmbed';
 
   type Props = {
     source: string,
     article?: boolean,
+    embedBaseUrl?: string,
   };
 
-  const { source, article = false }: Props = $props();
+  const { source, article = false, embedBaseUrl = '/' }: Props = $props();
 
   // https://github.com/markedjs/marked/discussions/2982#discussioncomment-6979586
   const renderer = {
@@ -50,21 +52,24 @@
   });
 
   // Specifically instantiate a new `Marked` instance to avoid exceeding the call stack
-  const marked = new Marked(
-    gfmHeadingId(),
-    customHeadingId(),
-    markedSmartypants(),
-    markedMermaid(),
-    markedKatex(katexOptions),
-    abc.extension,
-    supertext(),
-    markedFootnote(),
-    { renderer },
-  );
+  function marked() {
+    return new Marked(
+      gfmHeadingId(),
+      customHeadingId(),
+      markedSmartypants(),
+      markedMermaid(),
+      markedKatex(katexOptions),
+      abc.extension,
+      markedFootnote(),
+      wikiEmbed({ baseUrl: embedBaseUrl }),
+      supertext(),
+      { renderer },
+    );
+  }
 
   let markdownRender: HTMLDivElement | undefined = $state();
 
-  const rendered = $derived(marked.parse(source));
+  const rendered = $derived(marked().parse(source));
 
   const mermaidTheme = $derived(new MediaQuery('prefers-color-scheme: dark').current
     ? 'dark'

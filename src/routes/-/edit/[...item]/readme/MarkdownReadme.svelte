@@ -55,6 +55,7 @@
     source={contents}
     {article}
     onchange={commitChanges}
+    embedBaseUrl={`/-/data${item}/`}
     {onsubmit}
   />
 </div>

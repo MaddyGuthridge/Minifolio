@@ -35,6 +35,7 @@
   {/if}
   <Markdown
     source={contents}
+    embedBaseUrl={`/-/data${item}/`}
     {article}
   />
 </div>

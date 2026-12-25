@@ -7,6 +7,7 @@
   type Props = {
     source: string,
     article: boolean,
+    embedBaseUrl: string,
     onsubmit: () => void,
     onchange: (text: string) => Promise<void>,
   };
@@ -14,6 +15,7 @@
   let {
     source = $bindable(),
     article,
+    embedBaseUrl,
     onsubmit,
     onchange,
   }: Props = $props();
@@ -42,7 +44,7 @@
       ></TextArea>
     </div>
     <div class="md-preview">
-      <Markdown {source} {article} />
+      <Markdown {source} {article} {embedBaseUrl} />
     </div>
   </div>
 </div>

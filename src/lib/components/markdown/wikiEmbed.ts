@@ -1,4 +1,11 @@
-// Wiki-style links
+// Wiki-style embeds
+// =================
+//
+// This Marked extension takes embeds of the form `![[filename.png]]` and turns them into embedded
+// content.
+//
+// Currently supports images only.
+
 import * as mime from 'mrmime';
 import type { MarkedExtension } from 'marked';
 

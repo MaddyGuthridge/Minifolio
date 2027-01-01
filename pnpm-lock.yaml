@@ -27,29 +27,29 @@ importers:
         specifier: ^9.0.3
         version: 9.0.3
       marked:
-        specifier: ^18.3.0
-        version: 18.3.0
+        specifier: ^18.4.4
+        version: 18.4.4
       marked-abc:
         specifier: ^0.2.4
-        version: 0.2.4(marked@18.3.0)
+        version: 0.2.4(marked@18.4.4)
       marked-custom-heading-id:
         specifier: ^2.0.17
-        version: 2.0.17(marked@18.3.0)
+        version: 2.0.17(marked@18.4.4)
       marked-footnote:
         specifier: ^1.4.0
-        version: 1.4.0(marked@18.3.0)
+        version: 1.4.0(marked@18.4.4)
       marked-gfm-heading-id:
-        specifier: ^4.1.4
-        version: 4.1.4(marked@18.3.0)
+        specifier: ^4.1.5
+        version: 4.1.5(marked@18.4.4)
       marked-katex-extension:
         specifier: ^5.1.13
-        version: 5.1.13(katex@0.18.10)(marked@18.3.0)
+        version: 5.1.13(katex@0.18.10)(marked@18.4.4)
       marked-pele:
         specifier: ^1.0.1
-        version: 1.0.1(marked@18.3.0)
+        version: 1.0.1(marked@18.4.4)
       marked-smartypants:
         specifier: ^1.1.12
-        version: 1.1.12(marked@18.3.0)
+        version: 1.1.12(marked@18.4.4)
       mrmime:
         specifier: ^2.0.1
         version: 2.0.1
@@ -1384,8 +1384,8 @@ packages:
     peerDependencies:
       marked: '>=7.0.0'
 
-  marked-gfm-heading-id@4.1.4:
-    resolution: {integrity: sha512-CspnvVfHSkb/znqdPS4jUR8HtCjq3M/DnrsJCrfLBLvdrgbemmoINKpeWKQYkBiXAoBGejw0cV7xzqrPdup3WA==}
+  marked-gfm-heading-id@4.1.5:
+    resolution: {integrity: sha512-Qv/k3kXnD/gayPsG0xXCke6vWPxs/rAKfqpu6HUE5/hJCD75TCRQJjcCLwXwR3YlFKT8WGi3l3zreIMLSDRV+Q==}
     peerDependencies:
       marked: '>=13 <19'
 
@@ -1406,8 +1406,8 @@ packages:
     peerDependencies:
       marked: '>=4 <19'
 
-  marked@18.3.0:
-    resolution: {integrity: sha512-ed8zmPXlBb3UfGXN5iHMQyMhFpdqLgoV5umUXx/Q1R+FW3q8VpqpyoKUwlENL9appo2UMvNLURDVaT3AMOryGA==}
+  marked@18.4.4:
+    resolution: {integrity: sha512-ckL5Z3LCJOwBqkBvc8CyXeLTQEuudO3UPs7aqAt//ffRQX8vsX/T5aIHmyl4ppMXUwQbZCRzGCQVtlYRgPbGkA==}
     engines: {node: '>= 20'}
     hasBin: true
 
@@ -3064,43 +3064,43 @@ snapshots:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  marked-abc@0.2.4(marked@18.3.0):
+  marked-abc@0.2.4(marked@18.4.4):
     dependencies:
       abcjs: 6.7.3
       dedent: 1.7.2
-      marked: 18.3.0
+      marked: 18.4.4
     transitivePeerDependencies:
       - babel-plugin-macros
 
-  marked-custom-heading-id@2.0.17(marked@18.3.0):
+  marked-custom-heading-id@2.0.17(marked@18.4.4):
     dependencies:
-      marked: 18.3.0
+      marked: 18.4.4
 
-  marked-footnote@1.4.0(marked@18.3.0):
+  marked-footnote@1.4.0(marked@18.4.4):
     dependencies:
-      marked: 18.3.0
+      marked: 18.4.4
 
-  marked-gfm-heading-id@4.1.4(marked@18.3.0):
+  marked-gfm-heading-id@4.1.5(marked@18.4.4):
     dependencies:
       github-slugger: 2.0.0
-      marked: 18.3.0
+      marked: 18.4.4
 
-  marked-katex-extension@5.1.13(katex@0.18.10)(marked@18.3.0):
+  marked-katex-extension@5.1.13(katex@0.18.10)(marked@18.4.4):
     dependencies:
       katex: 0.18.10
-      marked: 18.3.0
+      marked: 18.4.4
 
-  marked-pele@1.0.1(marked@18.3.0):
+  marked-pele@1.0.1(marked@18.4.4):
     dependencies:
       '@pele-markdown/core': 1.0.1
-      marked: 18.3.0
+      marked: 18.4.4
 
-  marked-smartypants@1.1.12(marked@18.3.0):
+  marked-smartypants@1.1.12(marked@18.4.4):
     dependencies:
-      marked: 18.3.0
+      marked: 18.4.4
       smartypants: 0.2.2
 
-  marked@18.3.0: {}
+  marked@18.4.4: {}
 
   merge2@1.4.1: {}
 
